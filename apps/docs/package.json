@@ -1,19 +1,19 @@
 {
   "dependencies": {
     "@colonydb/anthill": "workspace:^",
-    "dedent": "^1.5.3",
-    "next": "^15.5.7",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "valibot": "^1.1.0"
+    "dedent": "^1.7.2",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.0.6",
+    "@biomejs/biome": "2.6.12",
     "@total-typescript/tsconfig": "^1.0.4",
-    "@types/node": "^20",
-    "@types/react": "^19.1.1",
-    "@types/react-dom": "^19.1.2",
-    "typescript": "^5.8.3"
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
   },
   "license": "MIT",
   "name": "docs",

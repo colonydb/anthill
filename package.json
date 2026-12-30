@@ -1,7 +1,7 @@
 {
   "devDependencies": {
-    "@biomejs/biome": "2.0.6",
-    "turbo": "^2.4.4"
+    "@biomejs/biome": "2.6.12",
+    "turbo": "^2.11.18"
   },
   "license": "MIT",
   "name": "anthill",
