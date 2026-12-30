@@ -50,7 +50,6 @@ export const Dialog = ({ dismissible = false, render, stable = false, width = "a
         }}
       />
       <dialog
-        // @ts-expect-error: closeBy not yet supported in React
         closedby={dismissible === true ? "any" : "none"}
         className={clsx(styleContextClassName, styles.dialog)}
         onClose={(event) => {
