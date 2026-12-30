@@ -61,17 +61,7 @@ export type FormSchema =
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type Hue =
-  | "red"
-  | "orange"
-  | "yellow"
-  | "lime"
-  | "green"
-  | "teal"
-  | "cyan"
-  | "blue"
-  | "violet"
-  | "magenta"
-  | "gray";
+  "red" | "orange" | "yellow" | "lime" | "green" | "teal" | "cyan" | "blue" | "violet" | "magenta" | "gray";
 
 export type IconSymbol = keyof typeof icons;
 
