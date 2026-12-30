@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import type { HTMLAttributes, JSX, ReactNode } from "react";
-import styles from "./Block.module.css";
 import type { Font, StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 
@@ -39,7 +38,7 @@ export const Block = ({
   return (
     <Tag
       {...props}
-      className={clsx(className, styleContextClassName, styles.container, indent ? styles.indent : undefined)}
+      className={clsx(className, styleContextClassName, "type-body", indent && "pl-(--context-spacing)")}
       style={{
         ...props.style,
         font: font ? `var(--font-${font})` : undefined,

@@ -1,6 +1,5 @@
 "use client";
 
-import styles from "./Icon.module.css";
 import type { BaseFont, IconSymbol } from "./index.js";
 
 type Props = {
@@ -13,7 +12,7 @@ type Props = {
 export const Icon = ({ fontSize, id, symbol, title }: Props) => (
   <svg
     aria-hidden={title ? "false" : "true"}
-    className={styles.icon}
+    className="inline-block size-[1lh] max-w-none align-bottom"
     fill="transparent"
     id={id}
     role="img"

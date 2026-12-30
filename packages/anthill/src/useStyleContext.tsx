@@ -1,8 +1,7 @@
 import clsx from "clsx";
 import { type ReactNode, useContext, useMemo } from "react";
-import type { StyleContextConfig } from "./index.js";
+import type { Hue, StyleContextConfig } from "./index.js";
 import { StyleContext } from "./StyleContext.js";
-import styles from "./useStyleContext.module.css";
 import { clampRange } from "./utils/clampRange.js";
 
 export const useStyleContext = ({
@@ -48,13 +47,13 @@ export const useStyleContext = ({
   const styleContextClassName = useMemo(
     () =>
       clsx(
-        styles.base,
-        styles[`background-${styleContext.background}`],
-        styles[`color-${styleContext.color}`],
-        styleContext.muted ? styles.muted : null,
-        CLASS_NAMES.container.at(styleContext.container) ?? CLASS_NAMES.container.at(-1),
-        CLASS_NAMES.spacing.at(styleContext.spacing) ?? CLASS_NAMES.spacing.at(-1),
-        CLASS_NAMES.headingLevel.at(styleContext.headingLevel - 1) ?? CLASS_NAMES.headingLevel.at(-1),
+        "context",
+        CLASS_NAMES.background[styleContext.background],
+        CLASS_NAMES.color[styleContext.color],
+        styleContext.muted ? "context-muted" : "context-unmuted",
+        CLASS_NAMES.container[styleContext.container],
+        CLASS_NAMES.spacing[styleContext.spacing],
+        CLASS_NAMES.headingLevel[styleContext.headingLevel - 1],
       ),
     [styleContext],
   );
@@ -79,23 +78,57 @@ export const useStyleContext = ({
   return result;
 };
 
+// Class names must be written out in full so that Tailwind can find them.
 const CLASS_NAMES = {
-  container: [styles.container0, styles.container1, styles.container2, styles.container3, styles.container4],
+  background: {
+    blue: "context-background-blue",
+    cyan: "context-background-cyan",
+    gray: "context-background-gray",
+    green: "context-background-green",
+    lime: "context-background-lime",
+    magenta: "context-background-magenta",
+    orange: "context-background-orange",
+    red: "context-background-red",
+    teal: "context-background-teal",
+    violet: "context-background-violet",
+    yellow: "context-background-yellow",
+  } satisfies Record<Hue, string>,
+  color: {
+    blue: "context-color-blue",
+    cyan: "context-color-cyan",
+    default: "context-color-default",
+    gray: "context-color-gray",
+    green: "context-color-green",
+    lime: "context-color-lime",
+    magenta: "context-color-magenta",
+    orange: "context-color-orange",
+    red: "context-color-red",
+    teal: "context-color-teal",
+    violet: "context-color-violet",
+    yellow: "context-color-yellow",
+  } satisfies Record<Hue | "default", string>,
+  container: [
+    "context-container-0",
+    "context-container-1",
+    "context-container-2",
+    "context-container-3",
+    "context-container-4",
+  ],
   spacing: [
-    styles.spacing0,
-    styles.spacing1,
-    styles.spacing2,
-    styles.spacing3,
-    styles.spacing4,
-    styles.spacing5,
-    styles.spacing6,
+    "context-spacing-0",
+    "context-spacing-1",
+    "context-spacing-2",
+    "context-spacing-3",
+    "context-spacing-4",
+    "context-spacing-5",
+    "context-spacing-6",
   ],
   headingLevel: [
-    styles.headingLevel1,
-    styles.headingLevel2,
-    styles.headingLevel3,
-    styles.headingLevel4,
-    styles.headingLevel5,
-    styles.headingLevel6,
+    "context-heading-level-1",
+    "context-heading-level-2",
+    "context-heading-level-3",
+    "context-heading-level-4",
+    "context-heading-level-5",
+    "context-heading-level-6",
   ],
 } as const;

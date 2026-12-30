@@ -1,101 +1,55 @@
-:root {
-  /**********/
-  /* config */
-  /**********/
+@import "tailwindcss" source("./");
+
+/*
+ * Anthill's design tokens, exposed as a Tailwind theme.
+ *
+ * Every colour is derived (in oklch) from a single brand colour: the brand
+ * yellow by default. `<Base color={...}>` overrides the `--config-*` variables
+ * at runtime, so the whole palette follows it.
+ *
+ * Colours are available as Tailwind colours (`bg-accent`, `text-red-s2`,
+ * `border-gray-t5`, …) and as CSS variables (`var(--color-red-s2)`).
+ */
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
 
   /* typefaces */
 
-  --config-brand-typeface: system-ui, sans-serif;
-  --config-system-typeface: system-ui, sans-serif;
-  --config-monospace-typeface: monospace;
+  --font-brand: var(--config-brand-typeface);
+  --font-system: var(--config-system-typeface);
+  --font-mono: var(--config-monospace-typeface);
+
+  --default-font-family: var(--config-system-typeface);
+  --default-mono-font-family: var(--config-monospace-typeface);
 
   /* sizes */
 
-  --config-hero-font-size: 36px;
-  --config-hero-line-height: 45px;
+  --text-hero: var(--config-hero-font-size);
+  --text-hero--line-height: var(--config-hero-line-height);
+  --text-title: var(--config-title-font-size);
+  --text-title--line-height: var(--config-title-line-height);
+  --text-heading: var(--config-heading-font-size);
+  --text-heading--line-height: var(--config-heading-line-height);
+  --text-subheading: var(--config-subheading-font-size);
+  --text-subheading--line-height: var(--config-subheading-line-height);
+  --text-regular: var(--config-regular-font-size);
+  --text-regular--line-height: var(--config-regular-line-height);
+  --text-small: var(--config-small-font-size);
+  --text-small--line-height: var(--config-small-line-height);
+  --text-tiny: var(--config-tiny-font-size);
+  --text-tiny--line-height: var(--config-tiny-line-height);
 
-  --config-title-font-size: 44px;
-  --config-title-line-height: 55px;
+  /* widths */
 
-  --config-heading-font-size: 28px;
-  --config-heading-line-height: 35px;
+  --container-tiny: calc(var(--config-page-width) * 1 / 3);
+  --container-small: calc(var(--config-page-width) * 2 / 3);
+  --container-medium: var(--config-page-width);
+  --container-large: calc(var(--config-page-width) * 5 / 3);
+  --container-huge: calc(var(--config-page-width) * 8 / 3);
 
-  --config-subheading-font-size: 20px;
-  --config-subheading-line-height: 25px;
-
-  --config-regular-font-size: 16px;
-  --config-regular-line-height: 24px;
-
-  --config-small-font-size: 14px;
-  --config-small-line-height: 21px;
-
-  --config-tiny-font-size: 12px;
-  --config-tiny-line-height: 18px;
-
-  /* colors */
-
-  --config-brand-color-l: 0.83;
-  --config-brand-color-c: 0.1969;
-  --config-brand-color-h: 78.21;
-
-  --config-shades-l: 0.8;
-  --config-shades-c: 0.84;
-  --config-tints-l: 0.75;
-  --config-tints-c: 0.66;
-
-  --config-gray-c: 0.002;
-
-  /* width */
-
-  --config-page-width: 80rch;
-
-  /*************/
-  /* variables */
-  /*************/
-
-  /* fonts */
-
-  --font-hero: normal 400 var(--config-hero-font-size) / var(--config-hero-line-height) var(--config-system-typeface);
-
-  --font-title: normal 700 var(--config-title-font-size) / var(--config-title-line-height) var(--config-brand-typeface);
-  --font-heading:
-    normal 700 var(--config-heading-font-size) / var(--config-heading-line-height) var(--config-brand-typeface);
-  --font-subheading:
-    normal 700 var(--config-subheading-font-size) / var(--config-subheading-line-height) var(--config-brand-typeface);
-
-  --font-regular:
-    normal 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
-  --font-regular-bold:
-    normal 700 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
-  --font-regular-italic:
-    italic 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
-  --font-regular-bold-italic:
-    italic 700 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
-  --font-regular-monospace:
-    normal 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-monospace-typeface);
-
-  --font-small:
-    normal 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
-  --font-small-bold:
-    normal 700 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
-  --font-small-italic:
-    italic 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
-  --font-small-bold-italic:
-    italic 700 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
-  --font-small-monospace:
-    normal 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-monospace-typeface);
-
-  --font-tiny: normal 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
-  --font-tiny-bold:
-    normal 700 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
-  --font-tiny-italic:
-    italic 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
-  --font-tiny-bold-italic:
-    italic 700 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
-  --font-tiny-monospace:
-    normal 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-monospace-typeface);
-
-  /* colors */
+  /* colours */
 
   --color-white: oklch(1 var(--config-gray-c) var(--config-brand-color-h));
   --color-black: oklch(0 var(--config-gray-c) var(--config-brand-color-h));
@@ -103,323 +57,743 @@
   --color-accent: oklch(var(--config-brand-color-l) var(--config-brand-color-c) var(--config-brand-color-h));
   --color-contrast: oklch(from var(--color-accent) clamp(0, (l / 0.623 - 1) * -infinity, 1) 0 h);
 
-  --color-s9-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.1 * var(--config-shades-l));
-  --color-s8-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.2 * var(--config-shades-l));
-  --color-s7-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.3 * var(--config-shades-l));
-  --color-s6-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.4 * var(--config-shades-l));
-  --color-s5-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.5 * var(--config-shades-l));
-  --color-s4-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.6 * var(--config-shades-l));
-  --color-s3-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.7 * var(--config-shades-l));
-  --color-s2-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.8 * var(--config-shades-l));
-  --color-s1-l: calc(0 - (0 - var(--config-brand-color-l)) * 0.9 * var(--config-shades-l));
-  --color-00-l: var(--config-brand-color-l);
-  --color-t1-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.9 * var(--config-tints-l));
-  --color-t2-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.8 * var(--config-tints-l));
-  --color-t3-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.7 * var(--config-tints-l));
-  --color-t4-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.6 * var(--config-tints-l));
-  --color-t5-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.5 * var(--config-tints-l));
-  --color-t6-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.4 * var(--config-tints-l));
-  --color-t7-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.3 * var(--config-tints-l));
-  --color-t8-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.2 * var(--config-tints-l));
-  --color-t9-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.1 * var(--config-tints-l));
+  --color-gray-s9: oklch(var(--tone-s9-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s8: oklch(var(--tone-s8-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s7: oklch(var(--tone-s7-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s6: oklch(var(--tone-s6-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s5: oklch(var(--tone-s5-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s4: oklch(var(--tone-s4-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s3: oklch(var(--tone-s3-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s2: oklch(var(--tone-s2-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-s1: oklch(var(--tone-s1-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-00: oklch(var(--tone-00-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t1: oklch(var(--tone-t1-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t2: oklch(var(--tone-t2-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t3: oklch(var(--tone-t3-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t4: oklch(var(--tone-t4-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t5: oklch(var(--tone-t5-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t6: oklch(var(--tone-t6-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t7: oklch(var(--tone-t7-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t8: oklch(var(--tone-t8-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-gray-t9: oklch(var(--tone-t9-l) var(--config-gray-c) var(--config-brand-color-h));
 
-  --color-s9-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 9));
-  --color-s8-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 8));
-  --color-s7-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 7));
-  --color-s6-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 6));
-  --color-s5-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 5));
-  --color-s4-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 4));
-  --color-s3-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 3));
-  --color-s2-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 2));
-  --color-s1-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 1));
-  --color-00-c: var(--config-brand-color-c);
-  --color-t1-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 1));
-  --color-t2-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 2));
-  --color-t3-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 3));
-  --color-t4-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 4));
-  --color-t5-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 5));
-  --color-t6-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 6));
-  --color-t7-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 7));
-  --color-t8-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 8));
-  --color-t9-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 9));
+  --color-red-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-red));
+  --color-red-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-red));
+  --color-red-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-red));
+  --color-red-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-red));
+  --color-red-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-red));
+  --color-red-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-red));
+  --color-red-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-red));
+  --color-red-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-red));
+  --color-red-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-red));
+  --color-red-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-red));
+  --color-red-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-red));
+  --color-red-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-red));
+  --color-red-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-red));
+  --color-red-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-red));
+  --color-red-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-red));
+  --color-red-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-red));
+  --color-red-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-red));
+  --color-red-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-red));
+  --color-red-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-red));
 
-  --color-gray-s9: oklch(var(--color-s9-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s8: oklch(var(--color-s8-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s7: oklch(var(--color-s7-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s6: oklch(var(--color-s6-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s5: oklch(var(--color-s5-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s4: oklch(var(--color-s4-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s3: oklch(var(--color-s3-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s2: oklch(var(--color-s2-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-s1: oklch(var(--color-s1-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-00: oklch(var(--color-00-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t1: oklch(var(--color-t1-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t2: oklch(var(--color-t2-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t3: oklch(var(--color-t3-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t4: oklch(var(--color-t4-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t5: oklch(var(--color-t5-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t6: oklch(var(--color-t6-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t7: oklch(var(--color-t7-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t8: oklch(var(--color-t8-l) var(--config-gray-c) var(--config-brand-color-h));
-  --color-gray-t9: oklch(var(--color-t9-l) var(--config-gray-c) var(--config-brand-color-h));
+  --color-orange-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-orange));
+  --color-orange-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-orange));
+  --color-orange-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-orange));
+  --color-orange-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-orange));
+  --color-orange-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-orange));
+  --color-orange-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-orange));
+  --color-orange-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-orange));
+  --color-orange-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-orange));
+  --color-orange-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-orange));
+  --color-orange-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-orange));
+  --color-orange-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-orange));
+  --color-orange-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-orange));
+  --color-orange-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-orange));
+  --color-orange-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-orange));
+  --color-orange-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-orange));
+  --color-orange-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-orange));
+  --color-orange-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-orange));
+  --color-orange-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-orange));
+  --color-orange-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-orange));
 
-  --color-red-h: calc(mod(var(--config-brand-color-h), 36) + (0 * 36));
-  --color-orange-h: calc(mod(var(--config-brand-color-h), 36) + (1 * 36));
-  --color-yellow-h: calc(mod(var(--config-brand-color-h), 36) + (2 * 36));
-  --color-lime-h: calc(mod(var(--config-brand-color-h), 36) + (3 * 36));
-  --color-green-h: calc(mod(var(--config-brand-color-h), 36) + (4 * 36));
-  --color-teal-h: calc(mod(var(--config-brand-color-h), 36) + (5 * 36));
-  --color-cyan-h: calc(mod(var(--config-brand-color-h), 36) + (6 * 36));
-  --color-blue-h: calc(mod(var(--config-brand-color-h), 36) + (7 * 36));
-  --color-violet-h: calc(mod(var(--config-brand-color-h), 36) + (8 * 36));
-  --color-magenta-h: calc(mod(var(--config-brand-color-h), 36) + (9 * 36));
+  --color-yellow-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-yellow));
+  --color-yellow-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-yellow));
+  --color-yellow-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-yellow));
+  --color-yellow-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-yellow));
+  --color-yellow-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-yellow));
+  --color-yellow-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-yellow));
+  --color-yellow-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-yellow));
+  --color-yellow-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-yellow));
+  --color-yellow-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-yellow));
+  --color-yellow-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-yellow));
+  --color-yellow-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-yellow));
+  --color-yellow-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-yellow));
+  --color-yellow-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-yellow));
+  --color-yellow-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-yellow));
+  --color-yellow-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-yellow));
+  --color-yellow-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-yellow));
+  --color-yellow-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-yellow));
+  --color-yellow-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-yellow));
+  --color-yellow-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-yellow));
 
-  --color-red-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-red-h));
-  --color-red-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-red-h));
-  --color-red-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-red-h));
-  --color-red-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-red-h));
-  --color-red-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-red-h));
-  --color-red-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-red-h));
-  --color-red-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-red-h));
-  --color-red-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-red-h));
-  --color-red-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-red-h));
-  --color-red-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-red-h));
-  --color-red-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-red-h));
-  --color-red-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-red-h));
-  --color-red-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-red-h));
-  --color-red-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-red-h));
-  --color-red-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-red-h));
-  --color-red-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-red-h));
-  --color-red-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-red-h));
-  --color-red-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-red-h));
-  --color-red-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-red-h));
+  --color-lime-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-lime));
+  --color-lime-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-lime));
+  --color-lime-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-lime));
+  --color-lime-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-lime));
+  --color-lime-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-lime));
+  --color-lime-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-lime));
+  --color-lime-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-lime));
+  --color-lime-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-lime));
+  --color-lime-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-lime));
+  --color-lime-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-lime));
+  --color-lime-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-lime));
+  --color-lime-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-lime));
+  --color-lime-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-lime));
+  --color-lime-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-lime));
+  --color-lime-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-lime));
+  --color-lime-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-lime));
+  --color-lime-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-lime));
+  --color-lime-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-lime));
+  --color-lime-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-lime));
 
-  --color-orange-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-orange-h));
-  --color-orange-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-orange-h));
-  --color-orange-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-orange-h));
-  --color-orange-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-orange-h));
-  --color-orange-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-orange-h));
-  --color-orange-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-orange-h));
-  --color-orange-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-orange-h));
-  --color-orange-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-orange-h));
-  --color-orange-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-orange-h));
-  --color-orange-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-orange-h));
-  --color-orange-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-orange-h));
-  --color-orange-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-orange-h));
-  --color-orange-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-orange-h));
-  --color-orange-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-orange-h));
-  --color-orange-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-orange-h));
-  --color-orange-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-orange-h));
-  --color-orange-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-orange-h));
-  --color-orange-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-orange-h));
-  --color-orange-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-orange-h));
+  --color-green-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-green));
+  --color-green-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-green));
+  --color-green-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-green));
+  --color-green-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-green));
+  --color-green-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-green));
+  --color-green-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-green));
+  --color-green-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-green));
+  --color-green-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-green));
+  --color-green-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-green));
+  --color-green-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-green));
+  --color-green-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-green));
+  --color-green-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-green));
+  --color-green-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-green));
+  --color-green-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-green));
+  --color-green-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-green));
+  --color-green-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-green));
+  --color-green-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-green));
+  --color-green-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-green));
+  --color-green-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-green));
 
-  --color-yellow-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-yellow-h));
-  --color-yellow-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-yellow-h));
-  --color-yellow-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-yellow-h));
-  --color-yellow-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-yellow-h));
-  --color-yellow-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-yellow-h));
-  --color-yellow-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-yellow-h));
-  --color-yellow-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-yellow-h));
-  --color-yellow-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-yellow-h));
-  --color-yellow-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-yellow-h));
-  --color-yellow-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-yellow-h));
-  --color-yellow-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-yellow-h));
-  --color-yellow-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-yellow-h));
-  --color-yellow-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-yellow-h));
-  --color-yellow-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-yellow-h));
-  --color-yellow-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-yellow-h));
-  --color-yellow-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-yellow-h));
-  --color-yellow-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-yellow-h));
-  --color-yellow-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-yellow-h));
-  --color-yellow-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-yellow-h));
+  --color-teal-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-teal));
+  --color-teal-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-teal));
+  --color-teal-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-teal));
+  --color-teal-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-teal));
+  --color-teal-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-teal));
+  --color-teal-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-teal));
+  --color-teal-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-teal));
+  --color-teal-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-teal));
+  --color-teal-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-teal));
+  --color-teal-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-teal));
+  --color-teal-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-teal));
+  --color-teal-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-teal));
+  --color-teal-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-teal));
+  --color-teal-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-teal));
+  --color-teal-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-teal));
+  --color-teal-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-teal));
+  --color-teal-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-teal));
+  --color-teal-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-teal));
+  --color-teal-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-teal));
 
-  --color-lime-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-lime-h));
-  --color-lime-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-lime-h));
-  --color-lime-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-lime-h));
-  --color-lime-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-lime-h));
-  --color-lime-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-lime-h));
-  --color-lime-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-lime-h));
-  --color-lime-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-lime-h));
-  --color-lime-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-lime-h));
-  --color-lime-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-lime-h));
-  --color-lime-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-lime-h));
-  --color-lime-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-lime-h));
-  --color-lime-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-lime-h));
-  --color-lime-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-lime-h));
-  --color-lime-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-lime-h));
-  --color-lime-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-lime-h));
-  --color-lime-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-lime-h));
-  --color-lime-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-lime-h));
-  --color-lime-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-lime-h));
-  --color-lime-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-lime-h));
+  --color-cyan-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-cyan));
+  --color-cyan-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-cyan));
+  --color-cyan-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-cyan));
+  --color-cyan-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-cyan));
+  --color-cyan-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-cyan));
+  --color-cyan-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-cyan));
+  --color-cyan-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-cyan));
+  --color-cyan-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-cyan));
+  --color-cyan-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-cyan));
+  --color-cyan-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-cyan));
+  --color-cyan-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-cyan));
+  --color-cyan-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-cyan));
+  --color-cyan-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-cyan));
+  --color-cyan-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-cyan));
+  --color-cyan-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-cyan));
+  --color-cyan-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-cyan));
+  --color-cyan-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-cyan));
+  --color-cyan-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-cyan));
+  --color-cyan-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-cyan));
 
-  --color-green-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-green-h));
-  --color-green-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-green-h));
-  --color-green-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-green-h));
-  --color-green-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-green-h));
-  --color-green-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-green-h));
-  --color-green-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-green-h));
-  --color-green-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-green-h));
-  --color-green-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-green-h));
-  --color-green-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-green-h));
-  --color-green-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-green-h));
-  --color-green-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-green-h));
-  --color-green-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-green-h));
-  --color-green-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-green-h));
-  --color-green-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-green-h));
-  --color-green-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-green-h));
-  --color-green-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-green-h));
-  --color-green-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-green-h));
-  --color-green-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-green-h));
-  --color-green-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-green-h));
+  --color-blue-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-blue));
+  --color-blue-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-blue));
+  --color-blue-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-blue));
+  --color-blue-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-blue));
+  --color-blue-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-blue));
+  --color-blue-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-blue));
+  --color-blue-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-blue));
+  --color-blue-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-blue));
+  --color-blue-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-blue));
+  --color-blue-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-blue));
+  --color-blue-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-blue));
+  --color-blue-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-blue));
+  --color-blue-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-blue));
+  --color-blue-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-blue));
+  --color-blue-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-blue));
+  --color-blue-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-blue));
+  --color-blue-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-blue));
+  --color-blue-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-blue));
+  --color-blue-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-blue));
 
-  --color-teal-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-teal-h));
-  --color-teal-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-teal-h));
-  --color-teal-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-teal-h));
-  --color-teal-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-teal-h));
-  --color-teal-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-teal-h));
-  --color-teal-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-teal-h));
-  --color-teal-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-teal-h));
-  --color-teal-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-teal-h));
-  --color-teal-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-teal-h));
-  --color-teal-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-teal-h));
-  --color-teal-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-teal-h));
-  --color-teal-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-teal-h));
-  --color-teal-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-teal-h));
-  --color-teal-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-teal-h));
-  --color-teal-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-teal-h));
-  --color-teal-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-teal-h));
-  --color-teal-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-teal-h));
-  --color-teal-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-teal-h));
-  --color-teal-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-teal-h));
+  --color-violet-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-violet));
+  --color-violet-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-violet));
+  --color-violet-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-violet));
+  --color-violet-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-violet));
+  --color-violet-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-violet));
+  --color-violet-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-violet));
+  --color-violet-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-violet));
+  --color-violet-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-violet));
+  --color-violet-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-violet));
+  --color-violet-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-violet));
+  --color-violet-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-violet));
+  --color-violet-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-violet));
+  --color-violet-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-violet));
+  --color-violet-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-violet));
+  --color-violet-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-violet));
+  --color-violet-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-violet));
+  --color-violet-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-violet));
+  --color-violet-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-violet));
+  --color-violet-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-violet));
 
-  --color-cyan-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-cyan-h));
-  --color-cyan-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-cyan-h));
-  --color-cyan-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-cyan-h));
-  --color-cyan-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-cyan-h));
-  --color-cyan-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-cyan-h));
-  --color-cyan-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-cyan-h));
-  --color-cyan-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-cyan-h));
-  --color-cyan-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-cyan-h));
-  --color-cyan-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-cyan-h));
-  --color-cyan-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-cyan-h));
-  --color-cyan-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-cyan-h));
-  --color-cyan-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-cyan-h));
-  --color-cyan-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-cyan-h));
-  --color-cyan-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-cyan-h));
-  --color-cyan-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-cyan-h));
-  --color-cyan-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-cyan-h));
-  --color-cyan-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-cyan-h));
-  --color-cyan-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-cyan-h));
-  --color-cyan-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-cyan-h));
+  --color-magenta-s9: oklch(var(--tone-s9-l) var(--tone-s9-c) var(--hue-magenta));
+  --color-magenta-s8: oklch(var(--tone-s8-l) var(--tone-s8-c) var(--hue-magenta));
+  --color-magenta-s7: oklch(var(--tone-s7-l) var(--tone-s7-c) var(--hue-magenta));
+  --color-magenta-s6: oklch(var(--tone-s6-l) var(--tone-s6-c) var(--hue-magenta));
+  --color-magenta-s5: oklch(var(--tone-s5-l) var(--tone-s5-c) var(--hue-magenta));
+  --color-magenta-s4: oklch(var(--tone-s4-l) var(--tone-s4-c) var(--hue-magenta));
+  --color-magenta-s3: oklch(var(--tone-s3-l) var(--tone-s3-c) var(--hue-magenta));
+  --color-magenta-s2: oklch(var(--tone-s2-l) var(--tone-s2-c) var(--hue-magenta));
+  --color-magenta-s1: oklch(var(--tone-s1-l) var(--tone-s1-c) var(--hue-magenta));
+  --color-magenta-00: oklch(var(--tone-00-l) var(--tone-00-c) var(--hue-magenta));
+  --color-magenta-t1: oklch(var(--tone-t1-l) var(--tone-t1-c) var(--hue-magenta));
+  --color-magenta-t2: oklch(var(--tone-t2-l) var(--tone-t2-c) var(--hue-magenta));
+  --color-magenta-t3: oklch(var(--tone-t3-l) var(--tone-t3-c) var(--hue-magenta));
+  --color-magenta-t4: oklch(var(--tone-t4-l) var(--tone-t4-c) var(--hue-magenta));
+  --color-magenta-t5: oklch(var(--tone-t5-l) var(--tone-t5-c) var(--hue-magenta));
+  --color-magenta-t6: oklch(var(--tone-t6-l) var(--tone-t6-c) var(--hue-magenta));
+  --color-magenta-t7: oklch(var(--tone-t7-l) var(--tone-t7-c) var(--hue-magenta));
+  --color-magenta-t8: oklch(var(--tone-t8-l) var(--tone-t8-c) var(--hue-magenta));
+  --color-magenta-t9: oklch(var(--tone-t9-l) var(--tone-t9-c) var(--hue-magenta));
+}
 
-  --color-blue-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-blue-h));
-  --color-blue-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-blue-h));
-  --color-blue-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-blue-h));
-  --color-blue-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-blue-h));
-  --color-blue-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-blue-h));
-  --color-blue-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-blue-h));
-  --color-blue-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-blue-h));
-  --color-blue-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-blue-h));
-  --color-blue-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-blue-h));
-  --color-blue-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-blue-h));
-  --color-blue-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-blue-h));
-  --color-blue-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-blue-h));
-  --color-blue-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-blue-h));
-  --color-blue-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-blue-h));
-  --color-blue-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-blue-h));
-  --color-blue-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-blue-h));
-  --color-blue-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-blue-h));
-  --color-blue-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-blue-h));
-  --color-blue-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-blue-h));
+@layer theme {
+  :root,
+  :host {
+    /**********/
+    /* config */
+    /**********/
 
-  --color-violet-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-violet-h));
-  --color-violet-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-violet-h));
-  --color-violet-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-violet-h));
-  --color-violet-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-violet-h));
-  --color-violet-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-violet-h));
-  --color-violet-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-violet-h));
-  --color-violet-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-violet-h));
-  --color-violet-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-violet-h));
-  --color-violet-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-violet-h));
-  --color-violet-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-violet-h));
-  --color-violet-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-violet-h));
-  --color-violet-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-violet-h));
-  --color-violet-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-violet-h));
-  --color-violet-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-violet-h));
-  --color-violet-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-violet-h));
-  --color-violet-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-violet-h));
-  --color-violet-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-violet-h));
-  --color-violet-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-violet-h));
-  --color-violet-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-violet-h));
+    /* typefaces */
 
-  --color-magenta-s9: oklch(var(--color-s9-l) var(--color-s9-c) var(--color-magenta-h));
-  --color-magenta-s8: oklch(var(--color-s8-l) var(--color-s8-c) var(--color-magenta-h));
-  --color-magenta-s7: oklch(var(--color-s7-l) var(--color-s7-c) var(--color-magenta-h));
-  --color-magenta-s6: oklch(var(--color-s6-l) var(--color-s6-c) var(--color-magenta-h));
-  --color-magenta-s5: oklch(var(--color-s5-l) var(--color-s5-c) var(--color-magenta-h));
-  --color-magenta-s4: oklch(var(--color-s4-l) var(--color-s4-c) var(--color-magenta-h));
-  --color-magenta-s3: oklch(var(--color-s3-l) var(--color-s3-c) var(--color-magenta-h));
-  --color-magenta-s2: oklch(var(--color-s2-l) var(--color-s2-c) var(--color-magenta-h));
-  --color-magenta-s1: oklch(var(--color-s1-l) var(--color-s1-c) var(--color-magenta-h));
-  --color-magenta-00: oklch(var(--color-00-l) var(--color-00-c) var(--color-magenta-h));
-  --color-magenta-t1: oklch(var(--color-t1-l) var(--color-t1-c) var(--color-magenta-h));
-  --color-magenta-t2: oklch(var(--color-t2-l) var(--color-t2-c) var(--color-magenta-h));
-  --color-magenta-t3: oklch(var(--color-t3-l) var(--color-t3-c) var(--color-magenta-h));
-  --color-magenta-t4: oklch(var(--color-t4-l) var(--color-t4-c) var(--color-magenta-h));
-  --color-magenta-t5: oklch(var(--color-t5-l) var(--color-t5-c) var(--color-magenta-h));
-  --color-magenta-t6: oklch(var(--color-t6-l) var(--color-t6-c) var(--color-magenta-h));
-  --color-magenta-t7: oklch(var(--color-t7-l) var(--color-t7-c) var(--color-magenta-h));
-  --color-magenta-t8: oklch(var(--color-t8-l) var(--color-t8-c) var(--color-magenta-h));
-  --color-magenta-t9: oklch(var(--color-t9-l) var(--color-t9-c) var(--color-magenta-h));
+    --config-brand-typeface: system-ui, sans-serif;
+    --config-system-typeface: system-ui, sans-serif;
+    --config-monospace-typeface: monospace;
 
-  /* spaces */
+    /* sizes */
 
-  --space-p4: calc(1rlh * pow(1 + 1 / 3, 4));
-  --space-p3: calc(1rlh * pow(1 + 1 / 3, 3));
-  --space-p2: calc(1rlh * pow(1 + 1 / 3, 2));
-  --space-p1: calc(1rlh * pow(1 + 1 / 3, 1));
-  --space-00: 1rlh;
-  --space-n1: calc(1rlh * pow(1 - 1 / 3, 1));
-  --space-n2: calc(1rlh * pow(1 - 1 / 3, 2));
-  --space-n3: calc(1rlh * pow(1 - 1 / 3, 3));
-  --space-n4: calc(1rlh * pow(1 - 1 / 3, 4));
+    --config-hero-font-size: 36px;
+    --config-hero-line-height: 45px;
 
-  /* widths */
+    --config-title-font-size: 44px;
+    --config-title-line-height: 55px;
 
-  --width-tiny: calc(var(--config-page-width) * 1 / 3);
-  --width-small: calc(var(--config-page-width) * 2 / 3);
-  --width-medium: var(--config-page-width);
-  --width-large: calc(var(--config-page-width) * 5 / 3);
-  --width-huge: calc(var(--config-page-width) * 8 / 3);
+    --config-heading-font-size: 28px;
+    --config-heading-line-height: 35px;
 
-  /* context */
+    --config-subheading-font-size: 20px;
+    --config-subheading-line-height: 25px;
 
-  --context-background: light-dark(var(--color-gray-t9), var(--color-gray-s9));
-  --context-body-font: var(--font-regular);
+    --config-regular-font-size: 16px;
+    --config-regular-line-height: 24px;
+
+    --config-small-font-size: 14px;
+    --config-small-line-height: 21px;
+
+    --config-tiny-font-size: 12px;
+    --config-tiny-line-height: 18px;
+
+    /* colours */
+
+    --config-brand-color-l: 0.83;
+    --config-brand-color-c: 0.1969;
+    --config-brand-color-h: 78.21;
+
+    --config-shades-l: 0.8;
+    --config-shades-c: 0.84;
+    --config-tints-l: 0.75;
+    --config-tints-c: 0.66;
+
+    --config-gray-c: 0.002;
+
+    /* width */
+
+    --config-page-width: 80rch;
+
+    /***********************/
+    /* palette derivations */
+    /***********************/
+
+    --tone-s9-l: calc(var(--config-brand-color-l) * 0.1 * var(--config-shades-l));
+    --tone-s8-l: calc(var(--config-brand-color-l) * 0.2 * var(--config-shades-l));
+    --tone-s7-l: calc(var(--config-brand-color-l) * 0.3 * var(--config-shades-l));
+    --tone-s6-l: calc(var(--config-brand-color-l) * 0.4 * var(--config-shades-l));
+    --tone-s5-l: calc(var(--config-brand-color-l) * 0.5 * var(--config-shades-l));
+    --tone-s4-l: calc(var(--config-brand-color-l) * 0.6 * var(--config-shades-l));
+    --tone-s3-l: calc(var(--config-brand-color-l) * 0.7 * var(--config-shades-l));
+    --tone-s2-l: calc(var(--config-brand-color-l) * 0.8 * var(--config-shades-l));
+    --tone-s1-l: calc(var(--config-brand-color-l) * 0.9 * var(--config-shades-l));
+    --tone-00-l: var(--config-brand-color-l);
+    --tone-t1-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.9 * var(--config-tints-l));
+    --tone-t2-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.8 * var(--config-tints-l));
+    --tone-t3-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.7 * var(--config-tints-l));
+    --tone-t4-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.6 * var(--config-tints-l));
+    --tone-t5-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.5 * var(--config-tints-l));
+    --tone-t6-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.4 * var(--config-tints-l));
+    --tone-t7-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.3 * var(--config-tints-l));
+    --tone-t8-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.2 * var(--config-tints-l));
+    --tone-t9-l: calc(1 - (1 - var(--config-brand-color-l)) * 0.1 * var(--config-tints-l));
+
+    --tone-s9-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 9));
+    --tone-s8-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 8));
+    --tone-s7-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 7));
+    --tone-s6-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 6));
+    --tone-s5-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 5));
+    --tone-s4-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 4));
+    --tone-s3-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 3));
+    --tone-s2-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 2));
+    --tone-s1-c: calc(var(--config-brand-color-c) * pow(var(--config-shades-c), 1));
+    --tone-00-c: var(--config-brand-color-c);
+    --tone-t1-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 1));
+    --tone-t2-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 2));
+    --tone-t3-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 3));
+    --tone-t4-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 4));
+    --tone-t5-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 5));
+    --tone-t6-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 6));
+    --tone-t7-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 7));
+    --tone-t8-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 8));
+    --tone-t9-c: calc(var(--config-brand-color-c) * pow(var(--config-tints-c), 9));
+
+    --hue-red: calc(mod(var(--config-brand-color-h), 36) + 0);
+    --hue-orange: calc(mod(var(--config-brand-color-h), 36) + 36);
+    --hue-yellow: calc(mod(var(--config-brand-color-h), 36) + 72);
+    --hue-lime: calc(mod(var(--config-brand-color-h), 36) + 108);
+    --hue-green: calc(mod(var(--config-brand-color-h), 36) + 144);
+    --hue-teal: calc(mod(var(--config-brand-color-h), 36) + 180);
+    --hue-cyan: calc(mod(var(--config-brand-color-h), 36) + 216);
+    --hue-blue: calc(mod(var(--config-brand-color-h), 36) + 252);
+    --hue-violet: calc(mod(var(--config-brand-color-h), 36) + 288);
+    --hue-magenta: calc(mod(var(--config-brand-color-h), 36) + 324);
+
+    /*********/
+    /* fonts */
+    /*********/
+
+    /* `font` shorthands, used by the `font` / `fontSize` props and `var(--font-*)` */
+
+    --font-hero: normal 400 var(--config-hero-font-size) / var(--config-hero-line-height) var(--config-system-typeface);
+    --font-title:
+      normal 700 var(--config-title-font-size) / var(--config-title-line-height) var(--config-brand-typeface);
+    --font-heading:
+      normal 700 var(--config-heading-font-size) / var(--config-heading-line-height) var(--config-brand-typeface);
+    --font-subheading:
+      normal 700 var(--config-subheading-font-size) / var(--config-subheading-line-height) var(--config-brand-typeface);
+
+    --font-regular:
+      normal 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
+    --font-regular-bold:
+      normal 700 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
+    --font-regular-italic:
+      italic 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
+    --font-regular-bold-italic:
+      italic 700 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-system-typeface);
+    --font-regular-monospace:
+      normal 400 var(--config-regular-font-size) / var(--config-regular-line-height) var(--config-monospace-typeface);
+    --font-small:
+      normal 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
+    --font-small-bold:
+      normal 700 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
+    --font-small-italic:
+      italic 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
+    --font-small-bold-italic:
+      italic 700 var(--config-small-font-size) / var(--config-small-line-height) var(--config-system-typeface);
+    --font-small-monospace:
+      normal 400 var(--config-small-font-size) / var(--config-small-line-height) var(--config-monospace-typeface);
+    --font-tiny: normal 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
+    --font-tiny-bold:
+      normal 700 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
+    --font-tiny-italic:
+      italic 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
+    --font-tiny-bold-italic:
+      italic 700 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-system-typeface);
+    --font-tiny-monospace:
+      normal 400 var(--config-tiny-font-size) / var(--config-tiny-line-height) var(--config-monospace-typeface);
+
+    /**********/
+    /* spaces */
+    /**********/
+
+    --space-p4: calc(1rlh * pow(1 + 1 / 3, 4));
+    --space-p3: calc(1rlh * pow(1 + 1 / 3, 3));
+    --space-p2: calc(1rlh * pow(1 + 1 / 3, 2));
+    --space-p1: calc(1rlh * pow(1 + 1 / 3, 1));
+    --space-00: 1rlh;
+    --space-n1: calc(1rlh * pow(1 - 1 / 3, 1));
+    --space-n2: calc(1rlh * pow(1 - 1 / 3, 2));
+    --space-n3: calc(1rlh * pow(1 - 1 / 3, 3));
+    --space-n4: calc(1rlh * pow(1 - 1 / 3, 4));
+
+    /**********/
+    /* widths */
+    /**********/
+
+    --width-tiny: var(--container-tiny);
+    --width-small: var(--container-small);
+    --width-medium: var(--container-medium);
+    --width-large: var(--container-large);
+    --width-huge: var(--container-huge);
+
+    /***********/
+    /* context */
+    /***********/
+
+    --context-background: light-dark(var(--color-gray-t9), var(--color-gray-s9));
+    --context-body-font: var(--font-regular);
+    --context-bold-font: var(--font-regular-bold);
+    --context-border-color: light-dark(var(--color-gray-t5), var(--color-gray-s7));
+    --context-border-radius: var(--space-00);
+    --context-border: 1px solid var(--context-border-color);
+    --context-color: light-dark(var(--color-black), var(--color-white));
+    --context-heading-font: var(--font-heading);
+    --context-spacing: var(--space-p3);
+  }
+}
+
+@layer base {
+  :root {
+    accent-color: var(--color-accent);
+    background: light-dark(var(--color-gray-t8), var(--color-gray-s8));
+    color-scheme: light dark;
+    color: var(--context-color);
+    font: var(--font-regular);
+  }
+
+  /* lets Base UI backdrops cover the whole visual viewport on iOS Safari */
+  body {
+    position: relative;
+  }
+}
+
+/*****************/
+/* style context */
+/*****************/
+
+/*
+ * These utilities are applied by `useStyleContext`. Each element that opts into
+ * the style context gets one utility from every group below, so the context
+ * variables are recomputed at every level of nesting.
+ */
+
+@utility context {
+  --context-color: color-mix(in oklch, var(--context-color-base), var(--context-background) var(--context-muted-mix));
+  --context-border: 1px solid var(--context-border-color);
+  color: var(--context-color);
+}
+
+@utility context-muted {
+  --context-muted-mix: var(--context-muted-amount);
+}
+
+@utility context-unmuted {
+  --context-muted-mix: 0%;
+}
+
+@utility context-background-gray {
+  --context-background-hue: var(--config-brand-color-h);
+  --context-background-chroma: var(--config-gray-c);
+}
+
+@utility context-background-red {
+  --context-background-hue: var(--hue-red);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-orange {
+  --context-background-hue: var(--hue-orange);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-yellow {
+  --context-background-hue: var(--hue-yellow);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-lime {
+  --context-background-hue: var(--hue-lime);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-green {
+  --context-background-hue: var(--hue-green);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-teal {
+  --context-background-hue: var(--hue-teal);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-cyan {
+  --context-background-hue: var(--hue-cyan);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-blue {
+  --context-background-hue: var(--hue-blue);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-violet {
+  --context-background-hue: var(--hue-violet);
+  --context-background-chroma: initial;
+}
+
+@utility context-background-magenta {
+  --context-background-hue: var(--hue-magenta);
+  --context-background-chroma: initial;
+}
+
+@utility context-color-default {
+  --context-color-base: light-dark(var(--color-black), var(--color-white));
+  --context-muted-amount: 60%;
+}
+
+@utility context-color-gray {
+  --context-color-base: light-dark(var(--color-gray-s2), var(--color-gray-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-red {
+  --context-color-base: light-dark(var(--color-red-s2), var(--color-red-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-orange {
+  --context-color-base: light-dark(var(--color-orange-s2), var(--color-orange-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-yellow {
+  --context-color-base: light-dark(var(--color-yellow-s2), var(--color-yellow-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-lime {
+  --context-color-base: light-dark(var(--color-lime-s2), var(--color-lime-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-green {
+  --context-color-base: light-dark(var(--color-green-s2), var(--color-green-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-teal {
+  --context-color-base: light-dark(var(--color-teal-s2), var(--color-teal-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-cyan {
+  --context-color-base: light-dark(var(--color-cyan-s2), var(--color-cyan-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-blue {
+  --context-color-base: light-dark(var(--color-blue-s2), var(--color-blue-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-violet {
+  --context-color-base: light-dark(var(--color-violet-s2), var(--color-violet-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-color-magenta {
+  --context-color-base: light-dark(var(--color-magenta-s2), var(--color-magenta-t2));
+  --context-muted-amount: 30%;
+}
+
+@utility context-container-0 {
+  --context-background: light-dark(
+    oklch(var(--tone-t9-l) var(--context-background-chroma, var(--tone-t9-c)) var(--context-background-hue)),
+    oklch(var(--tone-s9-l) var(--context-background-chroma, var(--tone-s9-c)) var(--context-background-hue))
+  );
+  --context-border-color: light-dark(
+    oklch(var(--tone-t5-l) var(--context-background-chroma, var(--tone-t5-c)) var(--context-background-hue)),
+    oklch(var(--tone-s7-l) var(--context-background-chroma, var(--tone-s7-c)) var(--context-background-hue))
+  );
   --context-border-radius: var(--space-00);
-  --context-border: 1px solid light-dark(var(--color-gray-t5), var(--color-gray-s7));
-  --context-color: light-dark(var(--color-black), var(--color-white));
+}
+
+@utility context-container-1 {
+  --context-background: light-dark(
+    oklch(var(--tone-t8-l) var(--context-background-chroma, var(--tone-t8-c)) var(--context-background-hue)),
+    oklch(var(--tone-s8-l) var(--context-background-chroma, var(--tone-s8-c)) var(--context-background-hue))
+  );
+  --context-border-color: light-dark(
+    oklch(var(--tone-t4-l) var(--context-background-chroma, var(--tone-t4-c)) var(--context-background-hue)),
+    oklch(var(--tone-s6-l) var(--context-background-chroma, var(--tone-s6-c)) var(--context-background-hue))
+  );
+  --context-border-radius: var(--space-n1);
+}
+
+@utility context-container-2 {
+  --context-background: light-dark(
+    oklch(var(--tone-t7-l) var(--context-background-chroma, var(--tone-t7-c)) var(--context-background-hue)),
+    oklch(var(--tone-s7-l) var(--context-background-chroma, var(--tone-s7-c)) var(--context-background-hue))
+  );
+  --context-border-color: light-dark(
+    oklch(var(--tone-t3-l) var(--context-background-chroma, var(--tone-t3-c)) var(--context-background-hue)),
+    oklch(var(--tone-s5-l) var(--context-background-chroma, var(--tone-s5-c)) var(--context-background-hue))
+  );
+  --context-border-radius: var(--space-n2);
+}
+
+@utility context-container-3 {
+  --context-background: light-dark(
+    oklch(var(--tone-t6-l) var(--context-background-chroma, var(--tone-t6-c)) var(--context-background-hue)),
+    oklch(var(--tone-s6-l) var(--context-background-chroma, var(--tone-s6-c)) var(--context-background-hue))
+  );
+  --context-border-color: light-dark(
+    oklch(var(--tone-t2-l) var(--context-background-chroma, var(--tone-t2-c)) var(--context-background-hue)),
+    oklch(var(--tone-s4-l) var(--context-background-chroma, var(--tone-s4-c)) var(--context-background-hue))
+  );
+  --context-border-radius: var(--space-n3);
+}
+
+@utility context-container-4 {
+  --context-background: light-dark(
+    oklch(var(--tone-t5-l) var(--context-background-chroma, var(--tone-t5-c)) var(--context-background-hue)),
+    oklch(var(--tone-s5-l) var(--context-background-chroma, var(--tone-s5-c)) var(--context-background-hue))
+  );
+  --context-border-color: light-dark(
+    oklch(var(--tone-t1-l) var(--context-background-chroma, var(--tone-t1-c)) var(--context-background-hue)),
+    oklch(var(--tone-s3-l) var(--context-background-chroma, var(--tone-s3-c)) var(--context-background-hue))
+  );
+  --context-border-radius: var(--space-n4);
+}
+
+@utility context-heading-level-1 {
+  --context-body-font: var(--font-regular);
+  --context-bold-font: var(--font-regular-bold);
+  --context-bold-italic-font: var(--font-regular-bold-italic);
+  --context-heading-font: var(--font-title);
+  --context-italic-font: var(--font-regular-italic);
+  --context-monospace-font: var(--font-regular-monospace);
+}
+
+@utility context-heading-level-2 {
+  --context-body-font: var(--font-regular);
+  --context-bold-font: var(--font-regular-bold);
+  --context-bold-italic-font: var(--font-regular-bold-italic);
   --context-heading-font: var(--font-heading);
+  --context-italic-font: var(--font-regular-italic);
+  --context-monospace-font: var(--font-regular-monospace);
+}
+
+@utility context-heading-level-3 {
+  --context-body-font: var(--font-regular);
+  --context-bold-font: var(--font-regular-bold);
+  --context-bold-italic-font: var(--font-regular-bold-italic);
+  --context-heading-font: var(--font-subheading);
+  --context-italic-font: var(--font-regular-italic);
+  --context-monospace-font: var(--font-regular-monospace);
+}
+
+@utility context-heading-level-4 {
+  --context-body-font: var(--font-regular);
+  --context-bold-font: var(--font-regular-bold);
+  --context-bold-italic-font: var(--font-regular-bold-italic);
+  --context-heading-font: var(--font-regular-bold);
+  --context-italic-font: var(--font-regular-italic);
+  --context-monospace-font: var(--font-regular-monospace);
+}
+
+@utility context-heading-level-5 {
+  --context-body-font: var(--font-small);
+  --context-bold-font: var(--font-small-bold);
+  --context-bold-italic-font: var(--font-small-bold-italic);
+  --context-heading-font: var(--font-small-bold);
+  --context-italic-font: var(--font-small-italic);
+  --context-monospace-font: var(--font-small-monospace);
+}
+
+@utility context-heading-level-6 {
+  --context-body-font: var(--font-tiny);
+  --context-bold-font: var(--font-tiny-bold);
+  --context-bold-italic-font: var(--font-tiny-bold-italic);
+  --context-heading-font: var(--font-tiny-bold);
+  --context-italic-font: var(--font-tiny-italic);
+  --context-monospace-font: var(--font-tiny-monospace);
+}
+
+@utility context-spacing-0 {
   --context-spacing: var(--space-p3);
 }
 
-:root {
-  accent-color: var(--color-accent);
-  background: light-dark(var(--color-gray-t8), var(--color-gray-s8));
-  color-scheme: light dark;
-  color: var(--context-color);
-  font: var(--font-regular);
+@utility context-spacing-1 {
+  --context-spacing: var(--space-p2);
 }
 
-body:has(dialog[open]) {
-  overflow: hidden;
+@utility context-spacing-2 {
+  --context-spacing: var(--space-p1);
 }
 
-[popover] {
-  position: fixed;
-  &:not(:popover-open) {
-    display: none;
+@utility context-spacing-3 {
+  --context-spacing: var(--space-00);
+}
+
+@utility context-spacing-4 {
+  --context-spacing: var(--space-n1);
+}
+
+@utility context-spacing-5 {
+  --context-spacing: var(--space-n2);
+}
+
+@utility context-spacing-6 {
+  --context-spacing: var(--space-n3);
+}
+
+/* typography that follows the style context */
+
+@utility type-body {
+  font: var(--context-body-font);
+}
+
+@utility type-bold {
+  font: var(--context-bold-font);
+}
+
+@utility type-heading {
+  font: var(--context-heading-font);
+}
+
+@utility type-monospace {
+  font: var(--context-monospace-font);
+}
+
+/* consistent focus ring */
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: var(--focus-ring-offset, 2px);
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, box-shadow, transform, translate;
+  transition-duration: 200ms;
+
+  &:focus-visible {
+    outline-color: var(--color-accent);
   }
 }

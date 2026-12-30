@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import type { InferInput, InferOutput } from "valibot";
-import styles from "./Form.module.css";
 import { FormContext } from "./FormContext.js";
 import type { FormAction, FormErrors, FormSchema, FormState } from "./index.js";
 import { parseData } from "./utils/parseData.js";
@@ -124,7 +123,12 @@ export const Form = <Schema extends FormSchema>({
   return (
     <form
       action={status === "pending" ? undefined : formAction}
-      className={clsx(styles.container, inline ? styles.inline : null)}
+      className={clsx(
+        "grid auto-rows-[minmax(0,max-content)]",
+        inline
+          ? "grid-flow-col auto-cols-[minmax(0,max-content)] grid-cols-[auto] items-center gap-(--context-spacing)"
+          : "auto-cols-[minmax(0,auto)]",
+      )}
       id={id}
       noValidate
     >

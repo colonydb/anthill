@@ -1,7 +1,0 @@
-.container {
-  font: var(--context-body-font);
-
-  &.indent {
-    padding-left: var(--context-spacing);
-  }
-}

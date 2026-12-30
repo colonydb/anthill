@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@haydn/universal": "^0.0.4",
+    "@base-ui/react": "^1.10.0",
     "clsx": "^2.1.1",
     "dedent": "^1.7.2",
     "hast-util-to-jsx-runtime": "^2.3.7",
@@ -13,13 +13,14 @@
     "@biomejs/biome": "2.6.12",
     "@rsbuild/plugin-react": "^1.4.6",
     "@rslib/core": "^0.10.6",
+    "@tailwindcss/postcss": "^4.3.5",
     "@total-typescript/tsconfig": "^1.0.4",
-    "@types/css-modules": "^1.0.5",
     "@types/object-path": "^0.11.4",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "valibot": "^1.6.0"
   },

@@ -1,6 +1,0 @@
-.container {
-  display: grid;
-  font: var(--context-body-font);
-  gap: var(--context-spacing);
-  grid-auto-rows: minmax(0, max-content);
-}

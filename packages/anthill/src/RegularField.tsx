@@ -1,12 +1,12 @@
 "use client";
 
+import { Field } from "@base-ui/react/field";
 import { type ReactNode, useContext, useMemo } from "react";
 import { FormContext } from "./FormContext.js";
 import { FormErrorBanner } from "./FormErrorBanner.js";
 import { Heading } from "./Heading.js";
 import { Inline } from "./Inline.js";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./RegularField.module.css";
 import { Section } from "./Section.js";
 import { Stack } from "./Stack.js";
 import { useStyleContext } from "./useStyleContext.js";
@@ -35,19 +35,17 @@ export const RegularField = ({ children, description, errors, inputId, label, na
 
   const { styleContextClassName, StyleContextProvider } = useStyleContext(styleContextConfig);
 
-  const labelContent = <Heading tagName="span">{label}</Heading>;
+  const resolvedErrors = errors ?? (name ? formState?.errors?.nested?.[name] : undefined) ?? [];
 
   return (
-    <div className={styleContextClassName}>
+    <Field.Root className={styleContextClassName} invalid={resolvedErrors.length > 0} name={name}>
       <StyleContextProvider>
         <Section
           title={
-            <div className={styles.head}>
-              {name === undefined && inputId === undefined ? (
-                <div>{labelContent}</div>
-              ) : (
-                <label htmlFor={inputId ?? (formState?.id ? `${formState.id}:${name}` : name)}>{labelContent}</label>
-              )}
+            <div className="grid grid-cols-[1fr_auto] gap-x-[1ch]">
+              <Field.Label htmlFor={inputId}>
+                <Heading tagName="span">{label}</Heading>
+              </Field.Label>
               {required ? (
                 <div>
                   <Inline font="small-italic" color="gray">
@@ -59,12 +57,12 @@ export const RegularField = ({ children, description, errors, inputId, label, na
           }
         >
           <Stack>
-            {description ? <div>{description}</div> : null}
+            {description ? <Field.Description render={<div />}>{description}</Field.Description> : null}
             <FormErrorBanner errors={errors} field={name} />
             <div>{children}</div>
           </Stack>
         </Section>
       </StyleContextProvider>
-    </div>
+    </Field.Root>
   );
 };

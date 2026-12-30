@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { type ReactNode, useMemo } from "react";
 import { Block } from "./Block.js";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./Specimen.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 
 type Props = {
@@ -18,7 +17,6 @@ type Props = {
     }
   | {
       resetStyleContext?: false;
-      // styleContextConfig?: StyleContextConfig;
     }
 );
 
@@ -53,9 +51,11 @@ export const Specimen = ({ center, children, id, resetStyleContext = false, seam
     <div
       className={clsx(
         styleContextClassName,
-        styles.container,
-        center ? styles.center : null,
-        seamless ? styles.seamless : null,
+        "grid grid-cols-[minmax(0,auto)] grid-rows-[minmax(0,max-content)]",
+        center ? "place-content-center" : "place-content-stretch",
+        seamless
+          ? "p-0"
+          : "rounded-(--context-border-radius) border border-(--context-border-color) bg-(--context-background) p-(--context-spacing)",
       )}
       id={id}
     >
