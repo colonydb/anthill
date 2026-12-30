@@ -1,3 +1,3 @@
 # Anthill Docs
 
-https://docs.anthill.colonydb.com/
+https://anthill.colonydb.com/
