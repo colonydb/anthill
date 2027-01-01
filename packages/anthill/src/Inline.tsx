@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import type { HTMLAttributes, JSX, ReactNode } from "react";
-import styles from "./Inline.module.css";
 import type { Font, StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 
@@ -39,7 +38,12 @@ export const Inline = ({
   return (
     <Tag
       {...props}
-      className={clsx(className, styleContextClassName, styles.container, truncated ? styles.truncated : undefined)}
+      className={clsx(
+        className,
+        styleContextClassName,
+        "type-body",
+        truncated ? "inline-block max-w-full truncate" : "inline",
+      )}
       style={{
         ...props.style,
         font: font ? `var(--font-${font})` : undefined,

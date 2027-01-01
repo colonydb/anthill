@@ -1,15 +1,18 @@
 "use client";
 
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import clsx from "clsx";
-import { type ComponentProps, type ReactNode, useMemo, useRef, useState } from "react";
-import { Action } from "./Action.js";
-import styles from "./Dialog.module.css";
+import { type ComponentProps, type ReactNode, useCallback, useMemo, useState } from "react";
+import { type Action, ActionContent, actionClassName } from "./Action.js";
 import type { StyleContextConfig, Width } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 
 type Props = {
   dismissible?: boolean;
   render: (closeDialog: () => void) => ReactNode;
+  /**
+   * Keep the dialog's content mounted (and its state) while it is closed.
+   */
   stable?: boolean;
   width?: "auto" | Width;
 } & (
@@ -21,11 +24,30 @@ type Props = {
 ) &
   Pick<ComponentProps<typeof Action>, "color" | "disabled" | "fontSize" | "icon" | "id" | "muted" | "padded">;
 
-export const Dialog = ({ dismissible = false, render, stable = false, width = "auto", ...actionProps }: Props) => {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [key, setKey] = useState("");
+export const Dialog = ({
+  color,
+  disabled,
+  dismissible = false,
+  fontSize,
+  icon,
+  id,
+  muted,
+  padded,
+  render,
+  stable = false,
+  title,
+  width = "auto",
+  ...props
+}: Props) => {
+  const children = "children" in props ? props.children : undefined;
 
-  const styleContextConfig = useMemo<StyleContextConfig>(
+  const [open, setOpen] = useState(false);
+
+  const closeDialog = useCallback(() => setOpen(false), []);
+
+  const trigger = useStyleContext({ color, muted });
+
+  const popupStyleContextConfig = useMemo<StyleContextConfig>(
     () => ({
       background: "gray",
       color: "default",
@@ -36,40 +58,47 @@ export const Dialog = ({ dismissible = false, render, stable = false, width = "a
     [],
   );
 
-  const { styleContextClassName, StyleContextProvider } = useStyleContext(styleContextConfig);
+  const popup = useStyleContext(popupStyleContextConfig);
 
   return (
-    <>
-      <Action
-        {...actionProps}
-        onClick={() => {
-          if (dialogRef.current) {
-            dialogRef.current.showModal();
-            if (!stable) setKey(Math.random().toString(36).substring(2, 15));
-          }
-        }}
-      />
-      <dialog
-        closedby={dismissible === true ? "any" : "none"}
-        className={clsx(styleContextClassName, styles.dialog)}
-        onClose={(event) => {
-          event.preventDefault();
-        }}
-        ref={dialogRef}
-        style={{
-          "--dialog-width": width === "auto" ? "auto" : `var(--width-${width})`,
-        }}
+    <BaseDialog.Root
+      disablePointerDismissal={!dismissible}
+      onOpenChange={(nextOpen, eventDetails) => {
+        if (!nextOpen && !dismissible && eventDetails.reason === "escape-key") {
+          eventDetails.cancel();
+          return;
+        }
+        setOpen(nextOpen);
+      }}
+      open={open}
+    >
+      <BaseDialog.Trigger
+        aria-label={children ? undefined : title}
+        className={clsx(trigger.styleContextClassName, actionClassName(padded))}
+        disabled={disabled}
+        id={id}
+        style={{ font: fontSize ? `var(--font-${fontSize})` : undefined }}
+        title={title}
       >
-        <StyleContextProvider>
-          <div className={styles.container} key={key}>
-            <div className={styles.content}>
-              {render(() => {
-                if (dialogRef.current) dialogRef.current.close();
-              })}
-            </div>
-          </div>
-        </StyleContextProvider>
-      </dialog>
-    </>
+        <trigger.StyleContextProvider>
+          <ActionContent icon={icon}>{children}</ActionContent>
+        </trigger.StyleContextProvider>
+      </BaseDialog.Trigger>
+      <BaseDialog.Portal keepMounted={stable}>
+        <BaseDialog.Backdrop className="fixed inset-0 bg-gray-s9/80 backdrop-blur-[5px] transition-opacity duration-250 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute" />
+        <BaseDialog.Viewport className="fixed inset-0 grid place-items-center-safe overflow-y-auto overscroll-contain px-[1rlh] py-[3rlh]">
+          <BaseDialog.Popup
+            className={clsx(
+              popup.styleContextClassName,
+              "grid max-w-full auto-rows-[minmax(0,max-content)] grid-cols-[minmax(0,1fr)] type-body outline-none",
+              "transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            )}
+            style={{ width: width === "auto" ? undefined : `var(--container-${width})` }}
+          >
+            <popup.StyleContextProvider>{render(closeDialog)}</popup.StyleContextProvider>
+          </BaseDialog.Popup>
+        </BaseDialog.Viewport>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 };

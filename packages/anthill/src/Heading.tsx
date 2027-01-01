@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import { type JSX, type ReactNode, useMemo } from "react";
-import styles from "./Heading.module.css";
 import type { HeadingLevel, StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 
@@ -28,7 +27,7 @@ export const Heading = ({ children, id, level, tagName }: Props) => {
   const Tag = tagName ?? TAG_NAMES.at(styleContext.headingLevel - 1) ?? TAG_NAMES[5];
 
   return (
-    <Tag className={clsx(styles.heading, styleContextClassName)} id={id}>
+    <Tag className={clsx(styleContextClassName, "flex gap-[0.5ch] type-heading")} id={id}>
       <StyleContextProvider>{children}</StyleContextProvider>
     </Tag>
   );

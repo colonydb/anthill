@@ -1,5 +1,3 @@
-import "@haydn/universal/universal.css";
-
 import css from "dedent";
 import type { ReactNode } from "react";
 import "./Base.css";
@@ -61,6 +59,7 @@ export const Base = ({ color, brandTypeface, children }: Props) => (
         return <Component key={name} id={`icon-${name}`} />;
       })}
     </svg>
-    <Block>{children}</Block>
+    {/* `isolate` keeps Base UI popups (dialogs, popovers) above the page content */}
+    <Block className="isolate">{children}</Block>
   </>
 );

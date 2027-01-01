@@ -1,11 +1,11 @@
 "use client";
 
+import { Input } from "@base-ui/react/input";
 import clsx from "clsx";
 import objectPath from "object-path";
 import { type Dispatch, useContext, useMemo } from "react";
 import { FormContext } from "./FormContext.js";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./StringInput.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 import { clampRange } from "./utils/clampRange.js";
 import { resolveInputValues } from "./utils/resolveInputValues.js";
@@ -46,6 +46,17 @@ type Props = {
       }
   );
 
+const SHARED_CLASS_NAME =
+  "focus-ring [field-sizing:content] placeholder:text-[color:light-dark(var(--color-gray-t3),var(--color-gray-s3))]";
+
+const REGULAR_CLASS_NAME = [
+  "block min-h-[calc(var(--context-spacing)*2+1lh)] w-full rounded-(--space-n4) bg-(--context-background) p-(--context-spacing)",
+  "shadow-[inset_1px_1px_3px_var(--shadow-color)] [--shadow-color:color-mix(in_oklch,var(--color-black)_20%,transparent)] dark:[--shadow-color:color-mix(in_oklch,var(--color-black)_80%,transparent)]",
+  "data-disabled:text-gray-s2 data-disabled:shadow-none contrast-more:outline-1 contrast-more:outline-current",
+].join(" ");
+
+const SEAMLESS_CLASS_NAME = "rounded-(--space-n4) align-top";
+
 export const StringInput = ({
   allowBlank = false,
   autoFocus,
@@ -80,14 +91,12 @@ export const StringInput = ({
 
   const resolvedId = id ?? (form?.id && name ? `${form.id}:${name}` : name);
 
-  const Tag = type === "text" ? "textarea" : "input";
-
   return (
-    <Tag
+    <Input
       autoFocus={autoFocus ?? false}
-      className={clsx(styleContextClassName, seamless ? styles.seamless : styles.input)}
-      disabled={disabled || form?.disabled}
+      className={clsx(styleContextClassName, SHARED_CLASS_NAME, seamless ? SEAMLESS_CLASS_NAME : REGULAR_CLASS_NAME)}
       defaultValue={"value" in props === false && resolvedValue === undefined ? resolvedPersistedValue : undefined}
+      disabled={disabled || form?.disabled}
       id={resolvedId}
       key={resolvedId}
       name={name}
@@ -118,8 +127,7 @@ export const StringInput = ({
           event.currentTarget.blur();
         }
       }}
-      onChange={(event) => {
-        const value = event.target.value;
+      onValueChange={(value) => {
         if (onChange) onChange(value);
         if (form && name) {
           form.setData((current) => {
@@ -130,7 +138,8 @@ export const StringInput = ({
         }
       }}
       placeholder={placeholder}
-      type={Tag === "input" ? type : undefined}
+      render={type === "text" ? <textarea /> : undefined}
+      type={type === "text" ? undefined : type}
       value={resolvedValue}
     />
   );

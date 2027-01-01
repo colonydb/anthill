@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import { type JSX, type ReactNode, useMemo } from "react";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./MultiColumnStack.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 
 type Props = {
@@ -34,7 +33,11 @@ export const MultiColumnStack = ({
 
   return (
     <Tag
-      className={clsx(styles.container, styleContextClassName, allowBreaks ? styles.allowBreaks : undefined)}
+      className={clsx(
+        styleContextClassName,
+        "block gap-x-[calc(var(--context-spacing)*2)] [column-rule:1px_solid_light-dark(var(--color-gray-t3),var(--color-gray-s5))] [widows:3] [&>*+*]:mt-(--context-spacing)",
+        !allowBreaks && "*:break-inside-avoid",
+      )}
       id={id}
       style={{
         columns: columns,

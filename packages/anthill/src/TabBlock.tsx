@@ -1,11 +1,11 @@
 "use client";
 
+import { Tabs } from "@base-ui/react/tabs";
 import clsx from "clsx";
 import type { Key, ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Block } from "./Block.js";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./TabBlock.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 import { clampRange } from "./utils/clampRange.js";
 
@@ -20,18 +20,14 @@ type Props = {
 };
 
 export const TabBlock = ({ items, onChange, seamless }: Props) => {
-  const [selectedKey, setSelectedKey] = useState<Key | undefined>(items.at(0)?.key);
-
-  const item = items.find(({ key }) => key === selectedKey);
-
-  const buttonsStyleContextConfig = useMemo<StyleContextConfig>(
+  const listStyleContextConfig = useMemo<StyleContextConfig>(
     () => ({
       headingLevel: (value) => clampRange(value + 1, 5, 6),
     }),
     [],
   );
 
-  const { styleContextClassName } = useStyleContext(buttonsStyleContextConfig);
+  const { styleContextClassName } = useStyleContext(listStyleContextConfig);
 
   const contentStyleContextConfig = useMemo<StyleContextConfig>(
     () => ({
@@ -43,27 +39,42 @@ export const TabBlock = ({ items, onChange, seamless }: Props) => {
   );
 
   return (
-    <div className={clsx(styles.container, seamless ? styles.seamless : null)}>
-      <div className={clsx(styleContextClassName, styles.buttons)}>
+    <Tabs.Root
+      className={clsx(
+        !seamless &&
+          "overflow-hidden rounded-(--context-border-radius) border border-(--context-border-color) bg-(--context-background)",
+      )}
+      defaultValue={items.at(0)?.key}
+      onValueChange={(value: Key) => {
+        if (onChange) onChange(value);
+      }}
+    >
+      <Tabs.List
+        className={clsx(styleContextClassName, "relative flex border-b border-(--context-border-color) type-body")}
+      >
         {items.map((item) => (
-          <button
-            className={clsx(styles.button, item.key === selectedKey ? styles.selectedButton : null)}
+          <Tabs.Tab
+            className="focus-ring cursor-pointer px-(--context-spacing) py-[calc(var(--context-spacing)/2)] [--focus-ring-offset:-2px] select-none hover:text-accent"
             key={item.key}
-            onClick={() => {
-              setSelectedKey(item.key);
-              if (onChange) onChange(item.key);
-            }}
-            type="button"
+            value={item.key}
           >
-            <span>{item.label}</span>
-          </button>
+            {item.label}
+          </Tabs.Tab>
         ))}
-      </div>
-      {item?.content !== null && item?.content !== undefined ? (
-        <Block className={styles.content} {...contentStyleContextConfig}>
-          {item?.content}
-        </Block>
-      ) : null}
-    </div>
+        <Tabs.Indicator className="absolute bottom-[-1px] left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-accent transition-[translate,width] duration-200 ease-in-out" />
+      </Tabs.List>
+      {items.map((item) =>
+        item.content !== null && item.content !== undefined ? (
+          <Tabs.Panel className="outline-none" key={item.key} value={item.key}>
+            <Block
+              className={seamless ? "py-(--context-spacing)" : "p-(--context-spacing)"}
+              {...contentStyleContextConfig}
+            >
+              {item.content}
+            </Block>
+          </Tabs.Panel>
+        ) : null,
+      )}
+    </Tabs.Root>
   );
 };

@@ -2,7 +2,6 @@
 
 import { type ReactNode, useContext } from "react";
 import { FrameworkContext } from "./FrameworkContext.js";
-import styles from "./Link.module.css";
 
 type Props = {
   children: ReactNode;
@@ -14,7 +13,11 @@ type Props = {
 export const Link = ({ children, external = false, href, icon }: Props) => {
   const { Link: FrameworkLink } = useContext(FrameworkContext);
   return (
-    <FrameworkLink className={styles.link} href={href} target={external ? "_blank" : undefined}>
+    <FrameworkLink
+      className="focus-ring cursor-pointer rounded-[2px] underline decoration-accent hover:text-accent hover:decoration-transparent focus-visible:no-underline"
+      href={href}
+      target={external ? "_blank" : undefined}
+    >
       {icon ? <span>{icon}</span> : null}
       <span>{children}</span>
     </FrameworkLink>

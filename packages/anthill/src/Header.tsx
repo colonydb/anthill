@@ -2,7 +2,6 @@
 
 import clsx from "clsx";
 import { type JSX, type ReactNode, useMemo } from "react";
-import styles from "./Header.module.css";
 import type { HeadingLevel, StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 import { clampRange } from "./utils/clampRange.js";
@@ -28,11 +27,17 @@ export const Header = ({ actions, children, description, headingLevel, id, tagNa
   const { styleContextClassName, StyleContextProvider } = useStyleContext(styleContextConfig);
 
   return (
-    <Tag className={clsx(styles.container, styleContextClassName, actions ? styles.withActions : undefined)} id={id}>
+    <Tag
+      className={clsx(
+        styleContextClassName,
+        "grid auto-rows-[minmax(0,max-content)] grid-cols-[1fr_auto] justify-between gap-(--context-spacing)",
+      )}
+      id={id}
+    >
       <StyleContextProvider>
-        <div className={styles.title}>{children}</div>
-        {actions ? <div className={styles.actions}>{actions}</div> : null}
-        {description ? <div className={styles.description}>{description}</div> : null}
+        <div className="col-[1/auto]">{children}</div>
+        {actions ? <div className="col-[2/-1] self-center">{actions}</div> : null}
+        {description ? <div className="col-[1/-1]">{description}</div> : null}
       </StyleContextProvider>
     </Tag>
   );

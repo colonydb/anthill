@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { type ComponentProps, type ReactNode, useMemo } from "react";
 import { Block } from "./Block.js";
 import type { HeadingLevel, StyleContextConfig } from "./index.js";
-import styles from "./Section.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 
 type Props = {
@@ -34,7 +33,14 @@ export const Section = ({ children, headingLevel, tagName = "section", spacingLe
   const { styleContextClassName, StyleContextProvider } = useStyleContext(containerStyleContextConfig);
 
   return (
-    <Block className={clsx(styleContextClassName, styles.container)} tagName={tagName} {...blockProps}>
+    <Block
+      className={clsx(
+        styleContextClassName,
+        "grid auto-cols-[minmax(0,auto)] auto-rows-[minmax(0,max-content)] gap-(--context-spacing)",
+      )}
+      tagName={tagName}
+      {...blockProps}
+    >
       <StyleContextProvider>
         {hasTitle ? <div>{title}</div> : null}
         <Block {...contentStyleContextConfig}>{children}</Block>

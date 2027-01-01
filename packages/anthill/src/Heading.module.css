@@ -1,5 +1,0 @@
-.heading {
-  display: flex;
-  font: var(--context-heading-font);
-  gap: 0.5ch;
-}

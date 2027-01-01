@@ -13,7 +13,6 @@ import markup from "refractor/markup";
 import tsx from "refractor/tsx";
 import typescript from "refractor/typescript";
 import "./CodeBlock.css";
-import styles from "./CodeBlock.module.css";
 import { CopyToClipboardAction } from "./CopyToClipboardAction.js";
 import type { StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
@@ -58,12 +57,29 @@ export const CodeBlock = ({ children, id, language, seamless }: Props) => {
   );
 
   return (
-    <div className={clsx(styleContextClassName, styles.container, seamless ? styles.seamless : null)} id={id}>
+    <div
+      className={clsx(
+        styleContextClassName,
+        "relative",
+        !seamless &&
+          "overflow-hidden rounded-(--context-border-radius) border border-(--context-border-color) bg-(--context-background)",
+      )}
+      id={id}
+    >
       <StyleContextProvider>
-        <div className={styles.copyButton}>
+        <div
+          className={clsx("absolute", seamless ? "top-0 right-0" : "top-(--context-spacing) right-(--context-spacing)")}
+        >
           <CopyToClipboardAction text={children} />
         </div>
-        <pre className={styles.code}>{code}</pre>
+        <pre
+          className={clsx(
+            "max-h-[calc(20lh+var(--context-spacing)*2)] overflow-auto whitespace-pre-wrap [font:var(--font-small-monospace)] [tab-size:2]",
+            seamless ? "p-0" : "p-(--context-spacing)",
+          )}
+        >
+          {code}
+        </pre>
       </StyleContextProvider>
     </div>
   );

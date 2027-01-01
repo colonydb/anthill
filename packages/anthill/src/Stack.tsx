@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { type ComponentProps, useMemo } from "react";
 import { Block } from "./Block.js";
 import type { HeadingLevel, StyleContextConfig, Width } from "./index.js";
-import styles from "./Stack.module.css";
 import { useStyleContext } from "./useStyleContext.js";
 
 type Props = {
@@ -14,6 +13,15 @@ type Props = {
   spacingLevel?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   width?: "auto" | Width;
 } & Omit<ComponentProps<typeof Block>, "className" | "style">;
+
+const WIDTH_CLASS_NAMES = {
+  auto: undefined,
+  tiny: "grid-cols-[minmax(0,var(--container-tiny))]",
+  small: "grid-cols-[minmax(0,var(--container-small))]",
+  medium: "grid-cols-[minmax(0,var(--container-medium))]",
+  large: "grid-cols-[minmax(0,var(--container-large))]",
+  huge: "grid-cols-[minmax(0,var(--container-huge))]",
+} as const;
 
 export const Stack = ({
   center,
@@ -38,10 +46,10 @@ export const Stack = ({
     <Block
       className={clsx(
         styleContextClassName,
-        styles.container,
-        indent ? styles.indent : undefined,
-        center ? styles.center : undefined,
-        width !== "auto" ? styles[width] : undefined,
+        "grid auto-cols-[minmax(0,auto)] auto-rows-[minmax(0,max-content)] gap-y-(--context-spacing)",
+        indent && "pl-[1rlh]",
+        center && "justify-stretch justify-items-center",
+        WIDTH_CLASS_NAMES[width],
       )}
       {...blockProps}
     >

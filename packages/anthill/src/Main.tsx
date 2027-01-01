@@ -3,7 +3,6 @@
 import { type JSX, type ReactNode, useMemo } from "react";
 import { Block } from "./Block.js";
 import type { StyleContextConfig } from "./index.js";
-import styles from "./Main.module.css";
 
 type Props = {
   children: ReactNode;
@@ -21,7 +20,7 @@ export const Main = ({ children, header, tagName: Tag = "main" }: Props) => {
   );
 
   return (
-    <Tag className={styles.container}>
+    <Tag className="grid auto-rows-[minmax(0,max-content)] gap-(--context-spacing) type-body">
       <div>{header}</div>
       <Block {...styleContextConfig}>{children}</Block>
     </Tag>

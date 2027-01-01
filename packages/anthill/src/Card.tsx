@@ -3,7 +3,6 @@
 import clsx from "clsx";
 import { type JSX, type ReactNode, useMemo } from "react";
 import { Block } from "./Block.js";
-import styles from "./Card.module.css";
 import type { HeadingLevel, StyleContextConfig } from "./index.js";
 import { useStyleContext } from "./useStyleContext.js";
 import { clampRange } from "./utils/clampRange.js";
@@ -46,13 +45,35 @@ export const Card = ({
   );
 
   return (
-    <Tag className={clsx(styles.container, styleContextClassName, icon ? styles.withIcon : undefined)} id={id}>
+    <Tag
+      className={clsx(
+        styleContextClassName,
+        "relative grid auto-cols-[minmax(0,auto)] auto-rows-[minmax(0,max-content)] [--icon-size:calc(var(--config-title-line-height)*1.5)]",
+        icon && "mt-[calc(var(--icon-size)/2)]",
+      )}
+      id={id}
+    >
       <StyleContextProvider>
-        {icon ? <div className={styles.icon}>{icon}</div> : null}
-        <div className={styles.content}>
-          {header ? <div className={styles.header}>{header}</div> : null}
+        {icon ? (
+          <div className="absolute top-[calc(var(--icon-size)/-2)] left-[calc(50%-var(--icon-size)/2)] grid size-(--icon-size) place-content-center rounded-full bg-yellow-00 text-black outline-2 outline-(--context-border-color) [font:var(--font-title)]">
+            {icon}
+          </div>
+        ) : null}
+        <div
+          className={clsx(
+            "grid auto-cols-[minmax(0,auto)] auto-rows-[minmax(0,max-content)] overflow-hidden rounded-(--context-border-radius) border border-(--context-border-color) bg-(--context-background)",
+            icon && "pt-[calc(var(--icon-size)/4)]",
+          )}
+        >
+          {header ? (
+            <div className={clsx("p-(--context-spacing)", !icon && "border-b border-(--context-border-color)")}>
+              {header}
+            </div>
+          ) : null}
           <Block {...contentStyleContextConfig}>{children}</Block>
-          {footer ? <div className={styles.footer}>{footer}</div> : null}
+          {footer ? (
+            <div className="border-t border-(--context-border-color) p-(--context-spacing)">{footer}</div>
+          ) : null}
         </div>
       </StyleContextProvider>
     </Tag>
